@@ -18,6 +18,8 @@ export function LayananSayaSection() {
             isMobile: "(max-width: 767px)"
         }, () => {
             const titleSplit = SplitText.create(titleRef.current, { type: "lines", mask: "lines" });
+            titleSplit.masks.forEach((mask) => mask.classList.add("pb-2", "pr-2"));
+
             const subtitleSplit = SplitText.create(subtitleRef.current, { type: "lines", mask: "lines" });
 
             gsap.from(titleSplit.lines, {
@@ -26,7 +28,8 @@ export function LayananSayaSection() {
                     start: 'top 65%',
                 },
                 yPercent: 100,
-                stagger: 0.1
+                stagger: 0.1,
+                ease: 'circ.inOut'
             })
 
             gsap.from(subtitleSplit.lines, {
@@ -51,7 +54,7 @@ export function LayananSayaSection() {
                 <h2 className="text-[64px] leading-none md:text-8xl font-medium w-auto md:w-xl" ref={titleRef}>Lingkup Keahlian Saya.</h2>
                 <p className="text-lg w-full md:w-md text-justify md:text-right" ref={subtitleRef}>Bagi saya, membangun sebuah website bukan hanya tentang membuatnya bekerja, tetapi juga bagaimana desain, interaksi, dan teknologi dapat berpadu menjadi pengalaman yang terasa nyaman dan berkesan.</p>
             </div>
-            <div className="pb-32 flex flex-2 flex-col">
+            <div className="pb-32 flex flex-2 flex-col border-t border-t-white/25">
                 {skillsets.map((skillset, index) => (
                     <SkillsetCard key={skillset.name} index={index} skillset={skillset} />
                 ))}

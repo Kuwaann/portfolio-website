@@ -2,35 +2,11 @@ import { FaInstagram } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaGithub } from "react-icons/fa";
 import { ExternalLinkIcon } from "lucide-react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { useRef } from "react";
 
 export function ContactsSection() {
     const sectionRef = useRef();
 
-    useGSAP(() => {
-        const mm = gsap.matchMedia();
-
-        mm.add({
-            isDesktop: "(min-width: 768px)",
-            isMobile: "(max-width: 767px)"
-        }, (context) => {
-            const { isMobile } = context.conditions;
-
-            gsap.from(".contact-card", {
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 85%"
-                },
-                y: isMobile ? 20 : 40,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.15,
-                ease: "power2.out"
-            });
-        });
-    }, { scope: sectionRef });
 
     return (
         <section ref={sectionRef}>

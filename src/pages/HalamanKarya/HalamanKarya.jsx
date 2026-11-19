@@ -102,7 +102,7 @@ export function HalamanKarya() {
                         <ProjectCard project={project} onClick={() => navigate(`/works/${project.slug}`)} onHoverBg={() => handleHoverProject(project.img[0])} onLeaveBg={handleLeaveProject} />
                         <div className="flex flex-col gap-2">
                             <h2 className="text-lg font-medium">{project.title}</h2>
-                            <div className="flex gap-2.5">
+                            <div className="flex gap-2.5 flex-wrap">
                                 {project.tags.map((tag) => (
                                     <Badge key={tag}>{tag}</Badge>
                                 ))}

@@ -88,12 +88,12 @@ export function PencapaianSection() {
         <section className="flex flex-col h-fit" ref={sectionRef}>
             <div className="px-8 py-32 flex flex-col gap-16 items-center">
                 <div className="relative flex justify-center items-center h-75 md:h-150 w-full">
-                    <img src={Emir3} alt="" className="w-40 md:w-80 absolute object-cover z-0" ref={leftPhoto}/>
-                    <img src={Emir} alt="" className="w-48 md:w-96 absolute object-cover z-10" ref={centerPhoto}/>
-                    <img src={Emir2} alt="" className="w-40 md:w-80 absolute object-cover z-0" ref={rightPhoto}/>
+                    <img src={Emir3} alt="" className="w-40 md:w-80 absolute object-cover z-0 rounded-sm" ref={leftPhoto}/>
+                    <img src={Emir} alt="" className="w-48 md:w-96 absolute object-cover z-10 rounded-sm" ref={centerPhoto}/>
+                    <img src={Emir2} alt="" className="w-40 md:w-80 absolute object-cover z-0 rounded-sm" ref={rightPhoto}/>
                 </div>
                 <figure className="text-center flex flex-col gap-16">
-                    <blockquote className="text-2xl md:text-5xl max-w-lg font-medium">“Tidak hanya bekerja, tetapi memberikan hasil dan kepuasan nyata”</blockquote>
+                    <blockquote className="text-2xl md:text-5xl max-w-lg font-medium font-crimson-text leading-none">“Tidak hanya bekerja, tetapi memberikan <span className="text-white/50">hasil</span> dan <span className="text-white/50">kepuasan nyata</span> ”</blockquote>
                     <figcaption className="text-lg md:text-2xl">Muhammad Emir Rivaldy, 2026</figcaption>
                 </figure>
                 <KPISection />

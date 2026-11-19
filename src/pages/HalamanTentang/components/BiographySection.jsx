@@ -32,7 +32,7 @@ export function BiographySection() {
                     end: "bottom top",
                     invalidateOnRefresh: true,
                 },
-                yPercent: isMobile ? 10 : 20,
+                yPercent: isMobile ? 10 : 30,
             });
 
             gsap.to(split.chars, {

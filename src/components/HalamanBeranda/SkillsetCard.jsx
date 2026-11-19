@@ -69,7 +69,9 @@ export function SkillsetCard({ index, skillset }) {
             const { isMobile } = context.conditions;
             isMobileRef.current = isMobile;
 
-            const skillsetNameSplit = SplitText.create(skillsetNameRef.current, { type: "chars" });
+            const skillsetNameSplit = SplitText.create(skillsetNameRef.current, { type: "words, lines", mask: "lines"});
+            skillsetNameSplit.masks.forEach((mask) => mask.classList.add("pb-2", "pr-2"));
+        
 
             if (!isMobile && previewRef.current) {
                 gsap.set(previewRef.current, { scale: 0, opacity: 0, xPercent: -50, yPercent: -50 });
@@ -94,14 +96,13 @@ export function SkillsetCard({ index, skillset }) {
                     ease: "circ.inOut",
                 }
             })
-                .from(skillsetNameSplit.chars, {
+                .from(skillsetNameSplit.words, {
                     yPercent: 100,
                     duration: 0.5,
                     stagger: 0.05,
                     ease: "circ.inOut",
-                    opacity: 0
                 })
-                .from("div div div span", {
+                .from(".skillset-tags", {
                     yPercent: 100,
                     duration: 0.5,
                     stagger: 0.05,
@@ -116,14 +117,14 @@ export function SkillsetCard({ index, skillset }) {
     }, { scope: cardRef })
 
     return (
-        <div className="border-y border-y-white/25 hover:bg-white/5 transition-all w-full relative" ref={cardRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onMouseMove={handleMouseMove}>
+        <div className="border-b border-b-white/25 hover:bg-white/5 transition-all w-full relative" ref={cardRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onMouseMove={handleMouseMove}>
             <div className="skillset flex gap-4 py-8 group px-8">
                 <span className="skillset-number font-medium text-2xl text-white/25">[{formattedIndex}]</span>
                 <div className="flex flex-col gap-2.5 group-hover:translate-x-2 transition ease-in-out flex-1 items-start">
                     <h3 className="text-2xl md:text-7xl" ref={skillsetNameRef}>{skillset.name}</h3>
                     <div className="flex flex-wrap gap-2.5">
                         {skillset.skills.map((skill) => (
-                            <Badge key={skill}>{skill}</Badge>
+                            <Badge key={skill} className="skillset-tags">{skill}</Badge>
                         ))}
                     </div>
                 </div>

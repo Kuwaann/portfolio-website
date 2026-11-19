@@ -20,8 +20,11 @@ export function ProcessCard({ process, index }) {
             isDesktop: "(min-width: 768px)",
             isMobile: "(max-width: 767px)"
         }, () => {
-            const titleSplit = SplitText.create(titleRef.current, { type: "chars", mask: "chars" });
+            const titleSplit = SplitText.create(titleRef.current, { type: "chars, lines", mask: "lines" });
+            titleSplit.masks.forEach((mask) => mask.classList.add("pb-2", "pr-2"));
+
             const descriptionSplit = SplitText.create(descriptionRef.current, { type: "lines", mask: "lines" });
+            descriptionSplit.masks.forEach((mask) => mask.classList.add("pb-1", "pr-2"));
 
             gsap.set(cardRef.current, { paddingBottom: 32 });
 
@@ -81,7 +84,7 @@ export function ProcessCard({ process, index }) {
         <div className="p-8 flex flex-col md:flex-row border-y border-y-white/15 " ref={cardRef}>
             <div className="flex flex-row-reverse md:flex-col items-center md:items-start justify-between flex-1">
                 <h3 className="text-[48px] md:text-7xl" ref={titleRef}>{process.name}</h3>
-                <span className="text-white/15 text-[32px] md:text-[64px] md:text-9xl">{formattedIndex}</span>
+                <span className="text-white/15 text-[32px] md:text-9xl">{formattedIndex}</span>
             </div>
             <div className="flex flex-col justify-between flex-1 gap-24 md:gap-32">
                 <p className="text-lg text-justify opacity-50 md:opacity-100 hyphens-auto" ref={descriptionRef}>{process.description}</p>

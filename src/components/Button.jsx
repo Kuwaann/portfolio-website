@@ -14,7 +14,7 @@ const buttonSizes = {
     small: 'text-lg'
 }
 
-export function Button({ id = "", children, variant = "primary", size = "normal", className, type = "", disabled = false, onClick }) {
+export function Button({ id = "", children, variant = "primary", size = "normal", className, type = "", disabled = false, onClick, ref }) {
     const mainTextRef = useRef();
     const hiddenTextRef = useRef();
     const timelineRef = useRef();
@@ -50,7 +50,7 @@ export function Button({ id = "", children, variant = "primary", size = "normal"
     }
 
     return (
-        <button id={id} className={cn("group relative overflow-hidden text-black font-semibold px-4 py-2 rounded-xl w-fit transition-all cursor-pointer shadow-2xl disabled:opacity-75", buttonVariants[variant], buttonSizes[size], className)} type={type} disabled={disabled} onClick={onClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+        <button id={id} className={cn("group relative overflow-hidden text-black font-semibold px-4 py-2 rounded-xl w-fit transition-all cursor-pointer shadow-2xl disabled:opacity-75", buttonVariants[variant], buttonSizes[size], className)} type={type} disabled={disabled} onClick={onClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} ref={ref}>
             <div className="flex flex-col overflow-hidden relative">
                 <span className="relative" ref={mainTextRef}>{children}</span>
                 <span className="absolute top-full" ref={hiddenTextRef}>{children}</span>

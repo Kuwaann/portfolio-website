@@ -60,7 +60,7 @@ const projects = [
         slug: slugify("6Packs"),
         client: "Self Project",
         year: 2026,
-        tags: ["Tag 1", "Tag 2", "Tag 3", "Tag 4"],
+        tags: ["Pengembangan Aplikasi Mobile", "Desain UI/UX", "Flutter", "Fitness"],
         img: [Placeholder, Placeholder2, Placeholder, Placeholder2],
         description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, animi modi. Odit necessitatibus nemo facilis provident beatae mollitia vitae unde voluptates iusto, repellat harum illum ipsa dolore numquam aspernatur iure!"
     },
@@ -69,16 +69,16 @@ const projects = [
         slug: slugify("Otho Metronik Landing Page"),
         client: "PT Otho Metronik Indonesia",
         year: 2026,
-        tags: ["Tag 4", "Tag 5", "Tag 6"],
+        tags: ["Pengembangan Web", "Desain UI/UX", "GSAP", "Corporate Landing Page", "Redesign"],
         img: [Placeholder2, Placeholder, Placeholder2, Placeholder],
         description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, animi modi. Odit necessitatibus nemo facilis provident beatae mollitia vitae unde voluptates iusto, repellat harum illum ipsa dolore numquam aspernatur iure!"
     },
     {
         title: "Petrostream",
         slug: slugify("Petrostream"),
-        client: "Self Project",
+        client: "Group Self Project",
         year: 2026,
-        tags: ["Tag 7", "Tag 8", "Tag 9"],
+        tags: ["Pengembangan Web", "Laravel", "React", "Shadcn", "Migas"],
         img: [Placeholder, Placeholder2, Placeholder, Placeholder2],
         description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, animi modi. Odit necessitatibus nemo facilis provident beatae mollitia vitae unde voluptates iusto, repellat harum illum ipsa dolore numquam aspernatur iure!"
     },
@@ -87,16 +87,34 @@ const projects = [
         slug: slugify("Dusun Jetis Jamuskauman"),
         client: "Dusun Jetis Jamuskauman",
         year: 2026,
-        tags: ["Tag 4", "Tag 5", "Tag 6"],
+        tags: ["Pengembangan Web", "Desain UI/UX", "Profil Dusun"],
         img: [Placeholder2, Placeholder, Placeholder2, Placeholder],
         description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, animi modi. Odit necessitatibus nemo facilis provident beatae mollitia vitae unde voluptates iusto, repellat harum illum ipsa dolore numquam aspernatur iure!"
     },
     {
-        title: "Dummy Bank BKC",
+        title: "Bank BKC",
         slug: slugify("Dummy Bank BKC"),
-        client: "Self Project",
+        client: "Group Self Project",
         year: 2026,
-        tags: ["Tag 7", "Tag 8", "Tag 9"],
+        tags: ["Pengembangan Web", "Desain UI/UX", "Laravel", "E-Banking", "Dummy"],
+        img: [Placeholder, Placeholder2, Placeholder, Placeholder2],
+        description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, animi modi. Odit necessitatibus nemo facilis provident beatae mollitia vitae unde voluptates iusto, repellat harum illum ipsa dolore numquam aspernatur iure!"
+    },
+    {
+        title: "SPARRING",
+        slug: slugify("SPARRING"),
+        client: "Group Self Project",
+        year: 2026,
+        tags: ["Desain UI/UX", "Mobile", "Matchmaking", "Sports"],
+        img: [Placeholder, Placeholder2, Placeholder, Placeholder2],
+        description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, animi modi. Odit necessitatibus nemo facilis provident beatae mollitia vitae unde voluptates iusto, repellat harum illum ipsa dolore numquam aspernatur iure!"
+    },
+    {
+        title: "GreenMile",
+        slug: slugify("GreenMile"),
+        client: "UI/UX USK Manifest 2026 Competition",
+        year: 2026,
+        tags: ["Desain UI/UX", "Mobile", "Kesehatan Kendaraan", "Upaya Pencegahan Emisi"],
         img: [Placeholder, Placeholder2, Placeholder, Placeholder2],
         description: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, animi modi. Odit necessitatibus nemo facilis provident beatae mollitia vitae unde voluptates iusto, repellat harum illum ipsa dolore numquam aspernatur iure!"
     },
