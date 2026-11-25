@@ -13,7 +13,7 @@ export function HalamanBeranda() {
     return (
         <>
             <Navbar />
-            <main>
+            <main className="select-none">
                 <HeroSection />
                 <AboutMeSection />
                 <PencapaianSection />

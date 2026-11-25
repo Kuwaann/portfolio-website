@@ -20,32 +20,34 @@ export function BiographySection() {
 
             const split = SplitText.create(paragraphRef.current, { type: "chars" });
 
-            // Set initial state secara eksplisit sebelum ScrollTrigger jalan
-            // supaya chars tidak langsung muncul sebelum animasi dimulai
-            gsap.set(split.chars, { opacity: 0.1 });
+            gsap.fromTo(imgRef.current,
+                { yPercent: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: imgRef.current,
+                        scrub: true,
+                        start: "top bottom",
+                        end: "bottom top",
+                    },
+                    yPercent: isMobile ? 10 : 30,
+                    ease: "none"
+                }
+            );
 
-            gsap.to(imgRef.current, {
-                scrollTrigger: {
-                    trigger: imgRef.current,
-                    scrub: true,
-                    start: "top bottom",
-                    end: "bottom top",
-                    invalidateOnRefresh: true,
-                },
-                yPercent: isMobile ? 10 : 30,
-            });
-
-            gsap.to(split.chars, {
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    scrub: true,
-                    start: isMobile ? 'top 10%' : 'top 40%',
-                    end: isMobile ? '+=300' : 'bottom bottom',
-                    invalidateOnRefresh: true,
-                },
-                stagger: 0.02,
-                opacity: 1,
-            });
+            gsap.fromTo(split.chars,
+                { opacity: 0.1 },
+                {
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        scrub: true,
+                        start: isMobile ? 'top 10%' : 'top 40%',
+                        end: isMobile ? '+=300' : 'bottom bottom',
+                    },
+                    stagger: 0.02,
+                    opacity: 1,
+                    ease: "none"
+                }
+            );
 
             return () => split.revert();
         });
