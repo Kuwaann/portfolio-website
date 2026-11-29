@@ -5,7 +5,7 @@ import { Badge } from "../Badge";
 import { SplitText } from "gsap/all";
 import Placeholder from '../../assets/imgplaceholder.jpg'
 
-export function SkillsetCard({ index, skillset }) {
+export function SkillsetCard({ index, skillset, onClick }) {
     const cardRef = useRef(null);
     const skillsetNameRef = useRef(null);
     const previewRef = useRef(null)
@@ -117,7 +117,7 @@ export function SkillsetCard({ index, skillset }) {
     }, { scope: cardRef })
 
     return (
-        <div className="border-b border-b-white/25 hover:bg-white/5 transition-all w-full relative" ref={cardRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onMouseMove={handleMouseMove}>
+        <div className="border-b border-b-white/25 hover:bg-white/5 transition-all w-full relative" ref={cardRef} onClick={onClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onMouseMove={handleMouseMove}>
             <div className="skillset flex gap-4 py-8 group px-8">
                 <span className="skillset-number font-medium text-2xl text-white/25">[{formattedIndex}]</span>
                 <div className="flex flex-col gap-2.5 group-hover:translate-x-2 transition ease-in-out flex-1 items-start">

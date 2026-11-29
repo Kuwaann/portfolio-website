@@ -4,11 +4,14 @@ import { SplitText } from 'gsap/all';
 import { SkillsetCard } from '../../../components/HalamanBeranda/SkillsetCard';
 import { skillsets } from '../../../../constants';
 import { useRef } from 'react';
+import { useNavigate } from 'react-router';
 
 export function LayananSayaSection() {
     const sectionRef = useRef();
     const titleRef = useRef();
     const subtitleRef = useRef();
+
+    const navigate = useNavigate()
 
     useGSAP(() => {
         const mm = gsap.matchMedia();
@@ -56,7 +59,7 @@ export function LayananSayaSection() {
             </div>
             <div className="pb-32 flex flex-2 flex-col border-t border-t-white/25">
                 {skillsets.map((skillset, index) => (
-                    <SkillsetCard key={skillset.name} index={index} skillset={skillset} />
+                    <SkillsetCard key={skillset.name} index={index} skillset={skillset} onClick={() => navigate(`/services/${skillset.slug}`)} />
                 ))}
             </div>
         </section>

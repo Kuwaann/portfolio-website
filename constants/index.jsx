@@ -16,9 +16,6 @@ import {
     SiLaravel,
     SiCss,
     SiFigma,
-    SiFramer,
-    SiMiro,
-    SiNotion,
     SiDavinciresolve
 } from "react-icons/si";
 import {
@@ -86,18 +83,6 @@ const skillsets = [
             {
                 logo: <SiFigma size={64} className="mix-blend-difference" />,
                 text: 'Figma'
-            },
-            {
-                logo: <SiMiro size={64} className="mix-blend-difference" />,
-                text: 'Miro'
-            },
-            {
-                logo: <SiFramer size={64} className="mix-blend-difference" />,
-                text: 'Framer'
-            },
-            {
-                logo: <SiNotion size={64} className="mix-blend-difference" />,
-                text: 'Notion'
             },
         ]
     },
@@ -257,7 +242,7 @@ const featuredProjects = [projects[0], projects[1], projects[3]]
 const certifications = [
     {
         title: "Junior Web Programmer",
-        issuingOrganization: "Lembbaga Sertifikasi Profesi Media Informatika",
+        issuingOrganization: "Lembaga Sertifikasi Profesi Media Informatika",
         start: "04.12.2025",
         end: "04.12.2028" 
     }   

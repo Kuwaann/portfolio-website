@@ -35,7 +35,7 @@ export function ToolsetCard({ toolset }) {
         <div className="relative border border-white/15 p-16 flex flex-col items-center justify-center aspect-square hover:bg-white transition-all duration-500 ease-in-out cursor-pointer" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
             { toolset.logo }
             <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center overflow-hidden">
-                <span className="text-white mix-blend-difference opacity-0 overflow-hidden" ref={textRef}>{toolset.text}</span>
+                <span className="text-white mix-blend-difference opacity-0 overflow-hidden px-2" ref={textRef}>{toolset.text}</span>
             </div>
         </div>
     )

@@ -4,7 +4,8 @@ import { Button } from "../../components/Button"
 import { Fragment } from "react";
 import { ToolsetCard } from "../../components/HalamanDetilSkillset/ToolsetCard";
 import { useNavigate, useParams } from "react-router";
-import { skillsets } from "../../../constants";
+import { projects, skillsets } from "../../../constants";
+import { ProjectCard } from "../../components/HalamanBeranda/ProjectCard"
 
 export function HalamanDetilSkillset() {
     const { slug } = useParams();
@@ -15,6 +16,7 @@ export function HalamanDetilSkillset() {
     const words = skillset.name.trim().split(" ");
     const lastWord = words.pop();
     const firstWords = words.join(" ");
+    const relevantProjects = projects.filter((project) => project.tags.includes(skillset.name))
 
     return (
         <>
@@ -46,12 +48,36 @@ export function HalamanDetilSkillset() {
                 </section>
                 <section className="px-4 md:px-8 flex flex-col gap-8">
                     <h2 className="text-[32px] font-medium text-white/50">Toolset</h2>
-                    <div className="flex w-fit border-y border-y-white/15 flex-wrap">
+                    <div className="flex w-fit flex-wrap">
                         {skillset.toolsets.map((toolset) => (
-                            <ToolsetCard key={toolset.name} toolset={toolset}/>
+                            <ToolsetCard key={toolset.name} toolset={toolset} />
                         ))}
                     </div>
                 </section>
+                {relevantProjects.length !== 0 && (
+                    <section className="px-4 md:px-8 flex flex-col gap-16">
+                        <div className="flex justify-between items-end">
+                            <h2 className="text-[64px] leading-none md:text-8xl font-medium">Karya Relevan</h2>
+                            <Button variant="secondary" onClick={() => navigate('/works')}>Lihat Semua Karya</Button>
+                        </div>
+                        <div className="grid grid-cols-3 gap-4">
+                            {relevantProjects.map((project, index) => {
+                                if (index > 2)
+                                    return;
+
+                                return (
+                                    <div key={`${project.slug}-${index}`} className="project-card flex flex-col gap-4">
+                                        <ProjectCard project={project} onClick={() => navigate(`/works/${project.slug}`)} className="flex-none" />
+                                        <div className="flex flex-col gap-2">
+                                            <h2 className="text-lg font-medium">{project.title}</h2>
+                                            <p className="text-lg text-white/50">{project.client}</p>
+                                        </div>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </section>
+                )}
             </main>
             <Footer />
         </>
