@@ -26,7 +26,8 @@ export function KaryaSection() {
             isDesktop: "(min-width: 768px)",
             isMobile: "(max-width: 767px)"
         }, () => {
-            const headingSplit = SplitText.create(headingRef.current, { type: "words, lines", mask: "lines" })
+            const headingSplit = SplitText.create(headingRef.current, { type: "words, lines", mask: "lines" });
+            headingSplit.masks.forEach((mask) => mask.classList.add("pb-2", "pr-4"));
 
             gsap.from(headingSplit.words, {
                 scrollTrigger: {
@@ -81,7 +82,7 @@ export function KaryaSection() {
     return (
         <>
             <section className="flex flex-col justify-center items-center gap-4 mb-64" ref={sectionRef}>
-                <h2 className="text-[96px] md:text-[256px] font-medium leading-[80%] md:leading-none" ref={headingRef}>KARYA TERBAIK</h2>
+                <h2 className="text-[96px] md:text-[256px] font-medium leading-[80%] md:leading-none" ref={headingRef}>Karya <span className="font-crimson-text italic">Terbaik</span> <span className="text-white/50">©</span></h2>
                 <div className="p-4 pb-0 w-full h-screen md:h-[125vh]">
                     <div className="relative w-full h-full overflow-hidden rounded-sm" ref={featuredProjectContainerRef} onClick={() => {
                         if (!isMobile) return;

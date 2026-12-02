@@ -1,4 +1,7 @@
-import { Fragment } from "react";
+import { useGSAP } from "@gsap/react";
+import { Fragment, useRef } from "react";
+import { SplitText } from "gsap/all";
+import gsap from "gsap";
 
 export function SkillsetScopeSection({ skillset }) {
     return (
