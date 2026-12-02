@@ -61,9 +61,14 @@ export function HeroSection({ project }) {
     return (
         <section className="w-full h-[120vh] relative py-64 mb-4" ref={sectionRef}>
             <div className="relative z-20 w-full h-full flex flex-col justify-end items-center gap-6">
-                <span className="text-2xl" ref={projectClientYearRef}>{project?.client} • {project?.year}</span>
-                <h2 className="text-[64px] md:text-9xl text-white text-center" ref={projectTitleRef}>{project?.title}</h2>
-                <div className="flex gap-2">
+                <div className="flex flex-col md:flex-row md:gap-2 items-center" ref={projectClientYearRef}>
+                    <span className="text-2xl flex">{project?.client}</span>
+                    <span className="text-2xl flex">•</span>
+                    <span className="text-2xl flex">{project?.year}</span>
+                </div>
+
+                <h2 className="text-[64px] md:text-9xl text-white text-center leading-none hyphens-auto px-4 md:px-0" ref={projectTitleRef}>{project?.title}</h2>
+                <div className="flex gap-2 flex-wrap justify-center">
                     {project?.tags?.length ? (
                         project.tags.map((tag) => (
                             <Badge key={tag}>{tag}</Badge>

@@ -92,9 +92,9 @@ export function KaryaSection() {
                         <div className="absolute inset-0 w-full z-10 px-8 py-8 md:py-16 flex flex-col md:flex-row justify-end md:justify-between md:items-end gap-8 md:gap-16">
                             <div id="top-work-left" className="flex flex-col gap-4">
                                 <h2 className="text-[64px] md:text-9xl">{featuredProjects[0].title}</h2>
-                                <div className="flex gap-2">
+                                <div className="flex gap-2 flex-wrap">
                                     {featuredProjects[0].tags.map((tag) => (
-                                        <Badge key={featuredProjects[0].slug} className="bg-black/15">{tag}</Badge>
+                                        <Badge key={tag} className="bg-black/15 whitespace-nowrap">{tag}</Badge>
                                     ))}
                                 </div>
                             </div>

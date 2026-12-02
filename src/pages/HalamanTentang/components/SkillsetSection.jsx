@@ -6,7 +6,7 @@ export function SkillsetSection() {
 
     return (
         <section className="relative bg-black px-4 md:px-8 py-32 flex flex-col gap-16 select-none">
-            <h2 className="text-[64px] md:text-9xl w-1/2">Layanan Saya</h2>
+            <h2 className="text-[64px] md:text-9xl w-1/2 leading-none">Layanan Saya</h2>
             <div className="flex flex-col md:flex-row rounded-3xl border border-white/15 overflow-hidden">
             
                 <div className="contact-card flex-1 flex flex-col justify-between gap-16 p-8">
