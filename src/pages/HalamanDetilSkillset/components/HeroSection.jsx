@@ -41,12 +41,12 @@ export function HeroSection({ skillset }) {
     return (
         <section className="px-4 md:px-8 pt-32" ref={sectionRef}>
             <div className="grid grid-cols-12 gap-y-16">
-                <h1 className="text-[64px] leading-[0.75] md:text-[256px] font-medium col-start-1 -col-end-1" ref={headingRef}>
+                <h1 className="text-[60px] leading-[0.75] md:text-[256px] font-medium col-start-1 -col-end-1" ref={headingRef}>
                     {firstWords}
                     {" "}
                     <span className="font-crimson-text italic">{lastWord}</span>
                 </h1>
-                <div className="col-start-7 -col-end-1 flex flex-col gap-8">
+                <div className="col-start-1 md:col-start-7 -col-end-1 flex flex-col gap-8">
                     <p className="text-xs md:text-2xl text-justify max-w-md" ref={paragraphRef}>{skillset.description}</p>
                     <Button variant="secondary" onClick={() => navigate('/contact')}>Mulai Sebuah Proyek</Button>
                 </div>

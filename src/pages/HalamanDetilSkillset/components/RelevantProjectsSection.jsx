@@ -11,7 +11,7 @@ export function RelevantProjectsSection({ relevantProjects }) {
                 <h2 className="text-[64px] leading-none md:text-8xl font-medium">Karya Relevan</h2>
                 <Button variant="secondary" onClick={() => navigate('/works')}>Lihat Semua Karya</Button>
             </div>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {relevantProjects.map((project, index) => {
                     if (index > 2)
                         return;
